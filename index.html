@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaraSut | Premium Digital Ekotizim (Single Page)</title>
+    <meta name="description" content="SaraSut - 0% Kimyo, 100% Tabiiylik. Vercel uchun barcha bo'limlar bitta faylda.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { pureWhite: '#FFFFFF', livingNature: '#27AE60', freshMilk: '#0077B6', premiumDark: '#1A1A1A', glassEffect: 'rgba(255, 255, 255, 0.8)' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(0, 119, 182, 0.8), rgba(39, 174, 96, 0.7)), url('https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=1920&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* All CSS Inlined for Single Page Portability */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes bounceSlow { 0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); } 50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); } }
+        .animate-bounce-slow { animation: bounceSlow 3s infinite; }
+        
+        .product-card { position: relative; overflow: hidden; }
+        .product-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+            opacity: 0; transform: scale(0.5); transition: all 0.6s ease; pointer-events: none; z-index: 10;
+        }
+        .product-card:hover::before { opacity: 0.2; transform: scale(1); animation: waterRipple 2s linear infinite; }
+        @keyframes waterRipple { 0% { transform: scale(0.8) translate(0, 0); } 50% { transform: scale(1.1) translate(10px, 15px); } 100% { transform: scale(0.8) translate(0, 0); } }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #0077B6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #27AE60; }
+        
+        .nav-scrolled { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05); }
+        .nav-scrolled .nav-link { color: #1A1A1A; }
+        .nav-scrolled .nav-link:hover { color: #27AE60; }
+        .nav-scrolled #logo-text { color: #0077B6; }
+        .nav-scrolled #menu-icon { stroke: #1A1A1A; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-premiumDark font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="#home" class="font-heading font-extrabold text-3xl text-pureWhite flex items-center gap-2 drop-shadow-md transition-colors duration-300" id="logo-text">
+                <svg class="w-8 h-8 text-livingNature" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                SaraSut
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="text-pureWhite nav-link font-medium transition-colors drop-shadow-sm">Asosiy</a>
+                <a href="#about" class="text-pureWhite nav-link font-medium transition-colors drop-shadow-sm">Haqimizda</a>
+                <a href="#products" class="text-pureWhite nav-link font-medium transition-colors drop-shadow-sm">Mahsulotlar</a>
+                <a href="#production" class="text-pureWhite nav-link font-medium transition-colors drop-shadow-sm">Ishlab Chiqarish</a>
+                <a href="#quality" class="text-pureWhite nav-link font-medium transition-colors drop-shadow-sm">Sifat va Halol</a>
+                <a href="#partnership" class="text-pureWhite nav-link font-medium transition-colors drop-shadow-sm">B2B</a>
+                <a href="#contact" class="bg-pureWhite text-freshMilk px-5 py-2 rounded-full font-semibold hover:bg-livingNature hover:text-pureWhite transition duration-300 shadow-lg" id="nav-btn">Aloqa</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-pureWhite focus:outline-none" id="mobile-menu-btn"><svg class="h-8 w-8" id="menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            </div>
+        </div>
+        <div class="md:hidden hidden bg-pureWhite absolute w-full shadow-xl" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" class="block px-3 py-2 text-premiumDark hover:text-livingNature">Asosiy</a>
+                <a href="#about" class="block px-3 py-2 text-premiumDark hover:text-livingNature">Haqimizda</a>
+                <a href="#products" class="block px-3 py-2 text-premiumDark hover:text-livingNature">Mahsulotlar</a>
+                <a href="#contact" class="block px-3 py-2 text-livingNature font-bold">Aloqa</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-premiumDark/60"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl pt-20 animate-fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-glassEffect backdrop-blur-md text-freshMilk font-semibold text-sm mb-6 uppercase tracking-wide border border-white/40">O'zbekistonning Premium Brendi</span>
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-pureWhite mb-6 drop-shadow-xl leading-tight">Shahrisabz bag'ridan <br class="hidden md:block"/> eng saralangan tabiiy ta'm</h1>
+            <p class="text-xl md:text-2xl text-pureWhite/90 mb-10 font-light drop-shadow-md max-w-2xl mx-auto">"Bu mahsulotni farzandimga qo'rqmasdan beraman." — 0% Kimyo, 100% Tabiiylik.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#products" class="bg-livingNature text-pureWhite px-8 py-4 rounded-full font-bold text-lg shadow-[0_10px_25px_rgba(39,174,96,0.5)] transition hover:-translate-y-1">Mahsulotlar</a>
+                <a href="#partnership" class="bg-glassEffect text-premiumDark px-8 py-4 rounded-full font-bold text-lg transition hover:bg-white border border-white/50">Biznes hamkorlik</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-freshMilk text-pureWhite py-4 flex justify-center items-center gap-3">
+        <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p class="font-medium tracking-wide">Bugun sog'ilgan, aynan hozir qayta ishlangan o'ta yangi sut!</p>
+    </div>
+
+    <!-- 2. About Section -->
+    <section id="about" class="py-20 bg-pureWhite relative">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center will-animate opacity-0">
+            <div>
+                <span class="text-livingNature font-bold tracking-wider uppercase text-sm mb-2 block">Sof Tabiat Haqiqati</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-premiumDark mb-6">Bizning sigirlar nima bilan oziqlanadi?</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">SaraSut sifatining asosi — Shahrisabzning ekologik toza tog' yonbag'rlarida o'suvchi 12 xil tabiiy shifobaxsh giyohlar. Biz fermalarimizda sintetik gormon va sun'iy ozuqalardan butunlay voz kechganmiz.</p>
+                <a href="#production" class="text-freshMilk font-bold hover:underline">Texnologiya bilan tanishish →</a>
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1549421255-a2f0bf0bd2e6?auto=format&fit=crop&q=80&w=800" class="w-full h-auto object-cover hover:scale-105 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Products Section -->
+    <section id="products" class="py-24 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-heading font-bold text-center text-premiumDark mb-12">Raqamli Peshpeshta: Barcha Mahsulotlar</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Product 1 -->
+                <div class="product-card bg-pureWhite rounded-3xl p-6 shadow-sm border border-gray-100 will-animate opacity-0 transition hover:shadow-2xl hover:-translate-y-2 group">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-white flex items-center justify-center p-4">
+                        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=400" class="h-full w-full object-contain drop-shadow-md group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-premiumDark mb-1 group-hover:text-freshMilk">Yangi So'g'ilgan Sut</h3>
+                        <p class="text-livingNature font-semibold mb-3">Yog'lilik: 3.2% - 4.0%</p>
+                        <p class="text-gray-500 text-sm mb-6">Bolalikdagi uy sutining haqiqiy hidi. Qaynatilganda ustida qalin qaymoq yig'iladi.</p>
+                        <button class="w-full border-2 border-freshMilk text-freshMilk hover:bg-freshMilk hover:text-pureWhite rounded-full py-3 font-bold transition">Buyurtma berish</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card bg-pureWhite rounded-3xl p-6 shadow-sm border border-gray-100 will-animate opacity-0 transition hover:shadow-2xl hover:-translate-y-2 group" style="transition-delay: 100ms;">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-white flex items-center justify-center p-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Sour_cream_2016.JPG/640px-Sour_cream_2016.JPG" class="h-full w-full object-contain drop-shadow-md group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-premiumDark mb-1 group-hover:text-freshMilk">Uy Qaymog'i</h3>
+                        <p class="text-livingNature font-semibold mb-3">Yog'lilik: 40%</p>
+                        <p class="text-gray-500 text-sm mb-6">Pichoqda kesiladigan darajada qatiq va shirin. Nonushtaning haqiqiy qiroli.</p>
+                        <button class="w-full border-2 border-freshMilk text-freshMilk hover:bg-freshMilk hover:text-pureWhite rounded-full py-3 font-bold transition">Buyurtma berish</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card bg-pureWhite rounded-3xl p-6 shadow-sm border border-gray-100 will-animate opacity-0 transition hover:shadow-2xl hover:-translate-y-2 group" style="transition-delay: 200ms;">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-white flex items-center justify-center p-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Butter_in_a_glass_dish.jpg/640px-Butter_in_a_glass_dish.jpg" class="h-full w-full object-contain drop-shadow-md group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-premiumDark mb-1 group-hover:text-freshMilk">Sof Sariyog'</h3>
+                        <p class="text-livingNature font-semibold mb-3">Yog'lilik: 82.5%</p>
+                        <p class="text-gray-500 text-sm mb-6">Muzlatgichdan olganda qattiq bo'ladigan chinakam sariyog'. 0% o'simlik yog'i.</p>
+                        <button class="w-full border-2 border-freshMilk text-freshMilk hover:bg-freshMilk hover:text-pureWhite rounded-full py-3 font-bold transition">Buyurtma berish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Quality & Production Section -->
+    <section id="quality" class="py-20 bg-pureWhite">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center will-animate opacity-0">
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-green-50 p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm">
+                    <span class="text-4xl">✅</span>
+                    <h3 class="font-bold text-premiumDark mt-3">Halol 100%</h3>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm">
+                    <span class="text-4xl">🏆</span>
+                    <h3 class="font-bold text-premiumDark mt-3">ISO 9001</h3>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl font-heading font-bold text-premiumDark mb-4">Xalqaro Gigiyena Standarti</h2>
+                <p class="text-gray-600 mb-4">Inson qo'li umuman tegmaydigan, to'liq avtomatlashtirilgan qadoqlash jarayoni (Tozalik 2.0). Biz har bir litr uchun javobgarmiz — zavodga kelgan sut 15 xil laboratoriya tekshiruvidan o'tadi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Partnership Sections -->
+    <section id="partnership" class="py-20 bg-premiumDark text-pureWhite">
+        <div class="max-w-7xl mx-auto px-4 text-center will-animate opacity-0">
+            <h2 class="text-4xl font-heading font-bold mb-6">B2B Hamkorlik — Do'konlar va HoReCa uchun</h2>
+            <p class="text-xl max-w-2xl mx-auto mb-10 text-gray-300">Har kuni soat 06:00 da O'zbekistonning istalgan nuqtasiga "fresh" standartida yetkazib beramiz. Sotilmagan mahsulot yuzasidan 100% kafolat kafoloti.</p>
+            <a href="https://t.me/+998974802345" target="_blank" class="inline-block bg-livingNature text-pureWhite px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-livingNature transition duration-300">Shartnoma So'rash</a>
+        </div>
+    </section>
+
+    <!-- 6. Contact & Footer -->
+    <footer id="contact" class="bg-[#F8FAFC] pt-16 pb-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <a href="#home" class="font-heading font-extrabold text-2xl text-freshMilk flex items-center gap-2 mb-4">SaraSut</a>
+                <p class="text-sm text-gray-500">Shahrisabzning sof tabiati bilan boyitilgan, ishonchli premium sut brendi.</p>
+            </div>
+            <div>
+                <h4 class="text-premiumDark font-bold mb-4">Sahifalar</h4>
+                <ul class="space-y-2 text-gray-600">
+                    <li><a href="#about" class="hover:text-livingNature transition">Haqimizda</a></li>
+                    <li><a href="#products" class="hover:text-livingNature transition">Mahsulotlar</a></li>
+                    <li><a href="#production" class="hover:text-livingNature transition">Ishlab Chiqarish</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-premiumDark font-bold mb-4">Aloqa</h4>
+                <ul class="space-y-2 text-gray-600">
+                    <li class="flex items-center gap-2">📞 +998 97 480 23 45</li>
+                    <li class="flex items-center gap-2">📱 <a href="https://t.me/+998974802345" class="hover:text-livingNature transition text-blue-500 font-medium">@sarasut_bot (Telegram)</a></li>
+                    <li class="flex items-center gap-2 mt-2">📍 Shahrisabz t., O'zbekiston</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-200 pt-8 text-center text-xs text-gray-500">
+            <p>&copy; 2026 SaraSut. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Floating UI -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://t.me/+998974802345" target="_blank" class="bg-livingNature text-pureWhite p-4 rounded-full shadow-[0_4px_15px_rgba(39,174,96,0.6)] hover:scale-110 transition animate-bounce-slow flex items-center justify-center">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            // Scroll navbar effect
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) navbar.classList.add('nav-scrolled');
+                else navbar.classList.remove('nav-scrolled');
+            });
+            
+            // Mobile menu toggle
+            if(mobileBtn) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            // Close menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Intersection Observer
+            const obs = new IntersectionObserver((entries, observer) => {
+                entries.forEach(e => {
+                    if(e.isIntersecting) {
+                        e.target.classList.add('animate-fade-in-up');
+                        observer.unobserve(e.target);
+                    }
+                });
+            });
+            document.querySelectorAll('.will-animate').forEach(el => obs.observe(el));
+        });
+    </script>
+</body>
+</html>
